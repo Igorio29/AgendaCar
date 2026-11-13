@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true"
+    android:paddingStart="30dp"
+    android:paddingEnd="30dp"
+    android:paddingTop="50dp"
+    android:paddingBottom="30dp">
+
+    <LinearLayout
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="AGENDA CAR"
+            android:textColor="@color/primary"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.12"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Meu perfil"
+            android:textColor="@color/white"
+            android:textSize="27sp"
+            android:textStyle="bold"/>
+
+        <!-- Avatar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="25dp"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="25dp"
+            android:background="@drawable/bg_login_card">
+
+            <TextView
+                android:layout_width="76dp"
+                android:layout_height="76dp"
+                android:background="@drawable/bg_button_primary"
+                android:gravity="center"
+                android:text="I"
+                android:textColor="@color/white"
+                android:textSize="36sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:id="@+id/txtNomePerfil"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:gravity="center"
+                android:text="Igor Farias"
+                android:textColor="@color/white"
+                android:textSize="20sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:id="@+id/txtEmailPerfil"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:gravity="center"
+                android:text="igor@email.com"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"/>
+
+        </LinearLayout>
+
+        <!-- Dados pessoais -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:layout_marginBottom="15dp"
+            android:text="DADOS PESSOAIS"
+            android:textColor="@color/primary"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.08"/>
+
+        <TextView
+            style="@style/CadastroLabel"
+            android:text="Nome completo"/>
+
+        <EditText
+            android:id="@+id/edtNomePerfil"
+            style="@style/CadastroInput"
+            android:text="Igor Farias"
+            android:enabled="false"/>
+
+        <TextView
+            style="@style/CadastroLabel"
+            android:layout_marginTop="18dp"
+            android:text="E-mail"/>
+
+        <EditText
+            android:id="@+id/edtEmailPerfil"
+            style="@style/CadastroInput"
+            android:text="igor@email.com"
+            android:enabled="false"
+            android:inputType="textEmailAddress"/>
+
+        <TextView
+            style="@style/CadastroLabel"
+            android:layout_marginTop="18dp"
+            android:text="Telefone"/>
+
+        <EditText
+            android:id="@+id/edtTelefonePerfil"
+            style="@style/CadastroInput"
+            android:hint="(00) 00000-0000"
+            android:enabled="false"
+            android:inputType="phone"/>
+
+        <Button
+            android:id="@+id/btnEditarPerfil"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="25dp"
+            android:background="@drawable/bg_button_primary"
+            android:backgroundTint="@null"
+            android:text="EDITAR PERFIL"
+            android:textColor="@color/white"
+            android:textStyle="bold"/>
+
+        <Button
+            android:id="@+id/btnSair"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_input"
+            android:backgroundTint="@null"
+            android:text="SAIR DA CONTA"
+            android:textColor="@color/primary"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/txtVoltarInicio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            android:gravity="center"
+            android:padding="12dp"
+            android:text="Voltar ao início"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp"/>
+
+    </LinearLayout>
+</ScrollView>

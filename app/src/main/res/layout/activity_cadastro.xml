@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="26dp">
+
+        <!-- Logo -->
+        <ImageView
+            android:layout_width="105dp"
+            android:layout_height="95dp"
+            android:layout_gravity="center"
+            android:src="@drawable/logo_agendacar"
+            android:scaleType="fitCenter"
+            android:contentDescription="Logo AgendaCar" />
+
+        <!-- Marca -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="AGENDA"
+            android:textColor="@color/white"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.08" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="Crie sua conta"
+            android:textColor="@color/primary"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:layout_marginTop="5dp" />
+
+        <!-- Apresentação -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Seja bem-vindo!"
+            android:textColor="@color/white"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:layout_marginTop="28dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Preencha seus dados para começar."
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp"
+            android:layout_marginTop="6dp" />
+
+        <!-- Formulário -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="18dp"
+            android:background="@drawable/bg_login_card"
+            android:layout_marginTop="22dp">
+
+            <!-- Nome -->
+            <TextView
+                style="@style/CadastroLabel"
+                android:text="Nome completo" />
+
+            <EditText
+                android:id="@+id/edtNome"
+                style="@style/CadastroInput"
+                android:hint="Seu nome completo"
+                android:inputType="textCapWords" />
+
+            <!-- E-mail -->
+            <TextView
+                style="@style/CadastroLabel"
+                android:text="E-mail"
+                android:layout_marginTop="17dp" />
+
+            <EditText
+                android:id="@+id/edtEmail"
+                style="@style/CadastroInput"
+                android:hint="seu@email.com"
+                android:inputType="textEmailAddress" />
+
+            <!-- Telefone -->
+            <TextView
+                style="@style/CadastroLabel"
+                android:text="Telefone"
+                android:layout_marginTop="17dp" />
+
+            <EditText
+                android:id="@+id/edtTelefone"
+                style="@style/CadastroInput"
+                android:hint="(00) 00000-0000"
+                android:inputType="phone"
+                android:maxLength="15" />
+
+            <!-- Senha -->
+            <TextView
+                style="@style/CadastroLabel"
+                android:text="Senha"
+                android:layout_marginTop="17dp" />
+
+            <EditText
+                android:id="@+id/edtSenha"
+                style="@style/CadastroInput"
+                android:hint="Crie uma senha"
+                android:inputType="textPassword" />
+
+            <!-- Confirmar senha -->
+            <TextView
+                style="@style/CadastroLabel"
+                android:text="Confirmar senha"
+                android:layout_marginTop="17dp" />
+
+            <EditText
+                android:id="@+id/edtConfirmarSenha"
+                style="@style/CadastroInput"
+                android:hint="Digite a senha novamente"
+                android:inputType="textPassword" />
+
+            <!-- Botão -->
+            <Button
+                android:id="@+id/btnCadastrar"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="26dp"
+                android:background="@drawable/bg_button_primary"
+                android:backgroundTint="@null"
+                android:text="Criar minha conta"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:textSize="15sp" />
+
+        </LinearLayout>
+
+        <!-- Voltar ao login -->
+        <TextView
+            android:id="@+id/txtVoltarLogin"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="Já tem uma conta? Fazer login"
+            android:textColor="@color/cream"
+            android:textSize="14sp"
+            android:padding="12dp"
+            android:layout_marginTop="15dp" />
+
+    </LinearLayout>
+</ScrollView>

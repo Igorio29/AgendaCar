@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:paddingStart="30dp"
+    android:paddingEnd="30dp"
+    android:paddingTop="50dp"
+    android:paddingBottom="30dp"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="AGENDA CAR"
+            android:textColor="@color/primary"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.12" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Agendar serviço"
+            android:textColor="@color/white"
+            android:textSize="27sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="28dp"
+            android:text="Conte o que seu carro precisa."
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
+
+        <!-- Veículo -->
+        <TextView
+            style="@style/CadastroLabel"
+            android:text="Veículo" />
+
+        <Spinner
+            android:id="@+id/spVeiculo"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_input"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:popupBackground="@color/surface" />
+
+        <!-- Serviço -->
+        <TextView
+            style="@style/CadastroLabel"
+            android:layout_marginTop="20dp"
+            android:text="Tipo de serviço" />
+
+        <Spinner
+            android:id="@+id/spServico"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_input"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:popupBackground="@color/surface" />
+
+        <!-- Data -->
+        <TextView
+            style="@style/CadastroLabel"
+            android:layout_marginTop="20dp"
+            android:text="Data desejada" />
+
+        <EditText
+            android:id="@+id/edtData"
+            style="@style/CadastroInput"
+            android:hint="Selecione uma data"
+            android:focusable="false"
+            android:clickable="true"
+            android:drawableEnd="@android:drawable/ic_menu_my_calendar" />
+
+        <!-- Horário -->
+        <TextView
+            style="@style/CadastroLabel"
+            android:layout_marginTop="20dp"
+            android:text="Horário desejado" />
+
+        <Spinner
+            android:id="@+id/spHorario"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_input"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:popupBackground="@color/surface" />
+
+        <!-- Observações -->
+        <TextView
+            style="@style/CadastroLabel"
+            android:layout_marginTop="20dp"
+            android:text="Observações (opcional)" />
+
+        <EditText
+            android:id="@+id/edtObservacao"
+            android:layout_width="match_parent"
+            android:layout_height="110dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_input"
+            android:gravity="top|start"
+            android:hint="Descreva algum problema ou detalhe..."
+            android:padding="14dp"
+            android:textColor="@color/white"
+            android:textColorHint="@color/text_secondary"
+            android:textSize="14sp"
+            android:inputType="textMultiLine"
+            android:maxLength="500" />
+
+        <!-- Botão -->
+        <Button
+            android:id="@+id/btnSolicitarAgendamento"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="32dp"
+            android:background="@drawable/bg_button_primary"
+            android:backgroundTint="@null"
+            android:text="SOLICITAR AGENDAMENTO"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtVoltarInicio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="center"
+            android:padding="12dp"
+            android:text="Voltar ao início"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
+
+    </LinearLayout>
+</ScrollView>

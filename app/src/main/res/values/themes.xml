@@ -1,0 +1,29 @@
+
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Base.Theme.AgendaCar" parent="Theme.Material3.Dark.NoActionBar">
+
+        <!-- Cores principais -->
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/cream</item>
+
+        <!-- Superfícies -->
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/white</item>
+
+        <!-- Fundo do aplicativo -->
+        <item name="android:windowBackground">@color/background</item>
+
+        <!-- Barra de status -->
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:windowLightStatusBar">false</item>
+
+        <!-- Barra de navegação -->
+        <item name="android:navigationBarColor">@color/background</item>
+
+    </style>
+
+    <style name="Theme.AgendaCar" parent="Base.Theme.AgendaCar" />
+
+</resources>
