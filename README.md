@@ -1,56 +1,47 @@
-# AgendaCar — Backend
+# AgendaCar
 
-Este guia mostra como preparar e executar o backend do AgendaCar do zero. O backend é uma API Java baseada em Jakarta Servlet, empacotada como um arquivo WAR e executada no Apache Tomcat. Os dados são armazenados no MySQL.
+O AgendaCar é composto por três aplicações que compartilham a mesma API e o mesmo banco de dados:
 
-## Tecnologias
+| Projeto | Pasta | Tecnologia | Endereço local |
+| --- | --- | --- | --- |
+| API | `agendacar-backend` | Java 17, Jakarta Servlet e MySQL | `http://localhost:8080/agendacar-backend` |
+| Frontend web | `web` | JSP, JavaScript e CSS | `http://localhost:8080/agendacar-web` |
+| Aplicativo | `android` | Android nativo | Emulador do Android Studio |
 
-- Java 17
-- Maven 3.9 ou superior
-- Apache Tomcat 11
-- MySQL 8
-- Jakarta Servlet 6.1
+## Pré-requisitos
 
-> O projeto não possui servidor embutido. Por isso, depois de gerar o WAR com o Maven, é necessário implantá-lo no Tomcat.
+Instale antes de começar:
 
-## 1. Pré-requisitos
+- JDK 17 ou mais recente;
+- Maven 3.9 ou mais recente;
+- Apache Tomcat 11;
+- MySQL 8;
+- Android Studio com Android SDK e um emulador configurado.
 
-Instale:
+Confira Java, Maven e MySQL:
 
-1. [JDK 17](https://adoptium.net/temurin/releases/?version=17)
-2. [Apache Maven](https://maven.apache.org/download.cgi)
-3. [MySQL Community Server](https://dev.mysql.com/downloads/mysql/)
-4. [Apache Tomcat 11](https://tomcat.apache.org/download-11.cgi)
-
-Confirme as instalações no terminal:
-
-```bash
+```powershell
 java -version
 mvn -version
 mysql --version
 ```
 
-O comando `java -version` deve indicar a versão 17 ou uma versão posterior compatível.
+## 1. Clonar o projeto
 
-## 2. Obter o projeto
-
-Clone o repositório e entre na pasta do backend:
-
-```bash
-git clone <URL_DO_REPOSITORIO>
-cd AgendaCar/agendacar-backend
+```powershell
+git clone https://github.com/Igorio29/AgendaCar.git
+cd AgendaCar
 ```
 
-Se você já possui o projeto, basta abrir um terminal na pasta `agendacar-backend`.
+## 2. Preparar o MySQL
 
-## 3. Criar o banco de dados
+Entre no MySQL:
 
-Abra o MySQL pelo terminal, MySQL Workbench ou outra ferramenta de sua preferência. No terminal:
-
-```bash
+```powershell
 mysql -u root -p
 ```
 
-Execute o SQL abaixo:
+Crie o banco e as tabelas:
 
 ```sql
 CREATE DATABASE agendacar
@@ -102,9 +93,9 @@ CREATE TABLE agendamentos (
 );
 ```
 
-## 4. Configurar a conexão com o MySQL
+## 3. Configurar o backend
 
-Na pasta `agendacar-backend/src/main/resources`, crie um arquivo chamado `local.properties`:
+Crie o arquivo `agendacar-backend/src/main/resources/local.properties`:
 
 ```properties
 db.url=jdbc:mysql://localhost:3306/agendacar?useSSL=false&serverTimezone=America/Sao_Paulo&allowPublicKeyRetrieval=true
@@ -112,117 +103,117 @@ db.username=root
 db.password=SUA_SENHA_DO_MYSQL
 ```
 
-Substitua o usuário e a senha pelos dados da sua instalação do MySQL.
+Troque usuário e senha pelos dados da sua instalação. Esse arquivo é local e não deve ser enviado ao Git.
 
-O nome precisa ser exatamente `local.properties`, pois é esse arquivo que a classe `Conexao` carrega. Ele já é ignorado pelo Git, evitando que a senha local seja enviada ao repositório. O arquivo `database.properties` existente não é lido pela implementação atual.
+## 4. Compilar API e frontend web
 
-## 5. Gerar o backend
+Na raiz do repositório, execute:
 
-Ainda na pasta `agendacar-backend`, execute:
-
-```bash
+```powershell
+cd agendacar-backend
 mvn clean package
+cd ..\web
+mvn clean package
+cd ..
 ```
 
-Se a compilação terminar com `BUILD SUCCESS`, o arquivo abaixo terá sido criado:
+Os seguintes arquivos serão gerados:
 
 ```text
-target/agendacar-backend.war
+agendacar-backend/target/agendacar-backend.war
+web/target/agendacar-web.war
 ```
 
-## 6. Implantar no Tomcat
+## 5. Publicar no Tomcat
 
-Pare o Tomcat caso ele já esteja em execução. Copie `target/agendacar-backend.war` para a pasta `webapps` da sua instalação do Tomcat.
-
-No Windows (PowerShell):
+Defina o caminho do seu Tomcat e copie os dois arquivos WAR. Exemplo no Windows:
 
 ```powershell
-Copy-Item .\target\agendacar-backend.war "C:\caminho\do\apache-tomcat-11\webapps\"
+$Tomcat = "C:\apache-tomcat-11.0.26"
+
+Copy-Item .\agendacar-backend\target\agendacar-backend.war "$Tomcat\webapps\" -Force
+Copy-Item .\web\target\agendacar-web.war "$Tomcat\webapps\" -Force
+
+& "$Tomcat\bin\startup.bat"
 ```
 
 No Linux ou macOS:
 
 ```bash
-cp target/agendacar-backend.war /caminho/do/apache-tomcat-11/webapps/
+export TOMCAT_HOME=/caminho/do/apache-tomcat-11
+cp agendacar-backend/target/agendacar-backend.war "$TOMCAT_HOME/webapps/"
+cp web/target/agendacar-web.war "$TOMCAT_HOME/webapps/"
+"$TOMCAT_HOME/bin/startup.sh"
 ```
 
-Inicie o Tomcat.
+Após iniciar o Tomcat, abra:
 
-No Windows:
+- API: `http://localhost:8080/agendacar-backend/`
+- Teste da API: `http://localhost:8080/agendacar-backend/api/health`
+- Teste do MySQL: `http://localhost:8080/agendacar-backend/api/db-test`
+- Frontend JSP: `http://localhost:8080/agendacar-web/`
 
-```powershell
-C:\caminho\do\apache-tomcat-11\bin\startup.bat
-```
+## 6. Rodar o aplicativo Android
 
-No Linux ou macOS:
+1. Abra o Android Studio.
+2. Selecione **Open** e abra somente a pasta `android`.
+3. Aguarde o Gradle Sync terminar.
+4. Abra o **Device Manager** e inicie um emulador.
+5. Confirme que o Tomcat e a API continuam ativos.
+6. Selecione o emulador e clique em **Run** ou pressione `Shift + F10`.
 
-```bash
-/caminho/do/apache-tomcat-11/bin/startup.sh
-```
-
-O Tomcat normalmente usa a porta `8080`. Como o WAR se chama `agendacar-backend.war`, a URL-base da aplicação será:
+O build de debug configura automaticamente o redirecionamento:
 
 ```text
-http://localhost:8080/agendacar-backend
+emulador:127.0.0.1:8080 -> computador:localhost:8080
 ```
 
-## 7. Verificar se está funcionando
+Por isso, não é necessário executar `adb reverse` manualmente. O emulador precisa estar iniciado antes do build.
 
-Teste primeiro a saúde da aplicação:
+## Ordem rápida para iniciar tudo
 
-```bash
-curl http://localhost:8080/agendacar-backend/api/health
-```
+Depois da configuração inicial, use esta ordem:
 
-Depois, teste a conexão com o banco:
-
-```bash
-curl http://localhost:8080/agendacar-backend/api/db-test
-```
-
-Também é possível abrir essas URLs diretamente no navegador.
+1. Inicie o MySQL.
+2. Compile API e web com `mvn clean package` quando houver alterações.
+3. Copie os dois arquivos WAR para `webapps`.
+4. Inicie ou reinicie o Tomcat.
+5. Abra `http://localhost:8080/agendacar-web/` para usar o frontend web.
+6. Inicie o emulador e clique em **Run** no Android Studio para usar o aplicativo.
 
 ## Endpoints principais
 
-| Recurso | Endpoint |
+| Recurso | Método e endpoint |
 | --- | --- |
-| Saúde da API | `/api/health` |
-| Teste do banco | `/api/db-test` |
-| Cadastro de usuário | `/api/usuarios/cadastrar` |
-| Login | `/api/usuarios/login` |
+| Saúde da API | `GET /api/health` |
+| Teste do banco | `GET /api/db-test` |
+| Cadastro | `POST /api/usuarios/cadastrar` |
+| Login | `POST /api/usuarios/login` |
 | Veículos | `/api/veiculos/*` |
 | Agendamentos | `/api/agendamentos` |
 
-Use sempre o prefixo completo `http://localhost:8080/agendacar-backend` antes do endpoint.
-
-## Alterações no código
-
-Depois de alterar o backend, gere e implante novamente o WAR:
-
-```bash
-mvn clean package
-```
-
-Pare o Tomcat, substitua o WAR em `webapps` e inicie o servidor outra vez. Caso o Tomcat mantenha uma versão antiga, remova apenas a pasta expandida `webapps/agendacar-backend` antes de reiniciá-lo.
+Use o prefixo `http://localhost:8080/agendacar-backend` antes dos endpoints.
 
 ## Problemas comuns
 
-### `Arquivo local.properties não encontrado`
+### A API não conecta ao banco
 
-Confirme que o arquivo está em `agendacar-backend/src/main/resources/local.properties` e execute novamente `mvn clean package`.
+- Confirme que o serviço MySQL está ativo.
+- Confira usuário e senha em `local.properties`.
+- Verifique se o banco `agendacar` existe na porta `3306`.
 
-### `Access denied for user`
+### O frontend retorna erro ao chamar a API
 
-Confira `db.username` e `db.password` no `local.properties` e verifique se o usuário possui acesso ao banco `agendacar`.
+- Abra `/api/health` e `/api/db-test` no navegador.
+- Confirme que os dois WARs foram publicados no mesmo Tomcat.
+- Consulte os logs em `logs` dentro da instalação do Tomcat.
 
-### `Communications link failure`
+### O Android mostra erro de conexão
 
-Verifique se o MySQL está em execução, se utiliza a porta `3306` e se a URL configurada está correta.
+- Confirme que o emulador estava aberto antes de clicar em **Run**.
+- Confirme que a API responde em `http://localhost:8080/agendacar-backend/api/health`.
+- Faça uma execução completa com **Run**, em vez de usar apenas **Apply Changes**.
 
-### Erro 404
+### O Tomcat mantém uma versão antiga
 
-Confirme que o WAR está dentro de `webapps`, que o Tomcat iniciou sem erros e que a URL inclui `/agendacar-backend`.
-
-### Erro de versão do Servlet
-
-Use o Tomcat 11. O projeto depende de Jakarta Servlet 6.1 e não é compatível com versões antigas do Tomcat que utilizam o namespace `javax.servlet`.
+Pare o Tomcat, substitua o WAR e remova somente a pasta expandida correspondente dentro de `webapps`, como `agendacar-backend` ou `agendacar-web`. Depois inicie o Tomcat novamente.
