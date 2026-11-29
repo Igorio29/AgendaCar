@@ -10,6 +10,7 @@ import android.widget.Toast;
 import br.com.agendacar.BaseActivity;
 import br.com.agendacar.MainActivity;
 import br.com.agendacar.R;
+import br.com.agendacar.data.SessionManager;
 
 public class PerfilActivity extends BaseActivity {
 
@@ -27,6 +28,12 @@ public class PerfilActivity extends BaseActivity {
         Button btnEditar = findViewById(R.id.btnEditarPerfil);
         Button btnSair = findViewById(R.id.btnSair);
         TextView txtVoltar = findViewById(R.id.txtVoltarInicio);
+        String nomeSessao = SessionManager.name(this);
+        String emailSessao = SessionManager.email(this);
+        edtNome.setText(nomeSessao);
+        edtEmail.setText(emailSessao);
+        ((TextView) findViewById(R.id.txtNomePerfil)).setText(nomeSessao);
+        ((TextView) findViewById(R.id.txtEmailPerfil)).setText(emailSessao);
 
         btnEditar.setOnClickListener(v -> {
             editando = !editando;
@@ -45,6 +52,7 @@ public class PerfilActivity extends BaseActivity {
         });
 
         btnSair.setOnClickListener(v -> {
+            SessionManager.clear(this);
             Intent intent = new Intent(this, MainActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK |
                     Intent.FLAG_ACTIVITY_CLEAR_TASK);
