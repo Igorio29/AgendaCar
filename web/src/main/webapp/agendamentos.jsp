@@ -1,0 +1,3 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<!doctype html><html lang="pt-BR"><head><title>Meus agendamentos | AgendaCar</title><%@ include file="/WEB-INF/jspf/head.jspf" %></head><body class="app-shell" data-page="agendamentos"><%@ include file="/WEB-INF/jspf/sidebar.jspf" %><main class="main-content">
+  <header class="page-top"><div class="page-heading"><span class="eyebrow">AGENDA CAR</span><h1>Meus agendamentos</h1><p>Acompanhe seus serviços agendados.</p></div><a class="button" href="agendar.jsp">+ &nbsp;Novo agendamento</a></header><section id="appointment-list" class="appointment-list"><div class="empty loading">Carregando agendamentos...</div></section><%@ include file="/WEB-INF/jspf/footer.jspf" %></main></body></html>

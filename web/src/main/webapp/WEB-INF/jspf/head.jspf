@@ -1,0 +1,6 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171717">
+<link rel="icon" href="${pageContext.request.contextPath}/assets/img/logo-agendacar.svg" type="image/svg+xml">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/main.css">

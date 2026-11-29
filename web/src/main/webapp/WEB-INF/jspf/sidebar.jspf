@@ -1,0 +1,14 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<aside class="sidebar" id="sidebar" aria-label="Navegação principal">
+  <a class="side-brand" href="${pageContext.request.contextPath}/inicio.jsp"><img src="${pageContext.request.contextPath}/assets/img/logo-agendacar.svg" alt=""><span>AGENDA<b>CAR</b></span></a>
+  <nav>
+    <a href="${pageContext.request.contextPath}/inicio.jsp" data-page="inicio">Início</a>
+    <a href="${pageContext.request.contextPath}/veiculos.jsp" data-page="veiculos">Minha garagem</a>
+    <a href="${pageContext.request.contextPath}/agendar.jsp" data-page="agendar">Novo agendamento</a>
+    <a href="${pageContext.request.contextPath}/agendamentos.jsp" data-page="agendamentos">Meus agendamentos</a>
+    <a href="${pageContext.request.contextPath}/perfil.jsp" data-page="perfil">Meu perfil</a>
+  </nav>
+  <button class="link-button side-exit" type="button" data-logout>Sair</button>
+</aside>
+<button class="menu-button" type="button" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+<div class="scrim" data-menu-close></div>

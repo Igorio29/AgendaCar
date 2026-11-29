@@ -27,3 +27,10 @@ desktop.ini
 # Logs e temporários
 *.log
 *.tmp
+
+# Artefatos de compilação Maven
+**/target/
+*.war
+
+# Configurações locais e credenciais
+**/local.properties

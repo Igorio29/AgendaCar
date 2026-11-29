@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160" role="img" aria-labelledby="title">
+  <title id="title">Logo AgendaCar</title>
+  <g fill="none" stroke="#D62828" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M31 66 43 34c4-10 13-17 25-18h44c12 1 21 8 25 18l12 32"/>
+    <path fill="#D62828" d="M28 67c5-12 18-18 32-18h60c14 0 27 6 32 18l10 37H18z"/>
+    <path d="M20 105h140l-7 22H27z"/>
+    <path d="M35 128v17m110-17v17"/>
+  </g>
+  <circle cx="48" cy="86" r="12" fill="#171717"/><circle cx="132" cy="86" r="12" fill="#171717"/>
+</svg>
