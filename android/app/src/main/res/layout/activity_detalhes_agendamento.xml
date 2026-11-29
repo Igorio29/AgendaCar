@@ -167,7 +167,7 @@
             android:background="@drawable/bg_input"
             android:backgroundTint="@null"
             android:text="CANCELAR AGENDAMENTO"
-            android:textColor="@color/primary"
+            android:textColor="@color/white"
             android:textStyle="bold"/>
 
         <TextView

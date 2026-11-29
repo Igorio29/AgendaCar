@@ -6,6 +6,7 @@ import android.widget.TextView;
 
 import br.com.agendacar.BaseActivity;
 import br.com.agendacar.R;
+import br.com.agendacar.data.SessionManager;
 
 public class InicioActivity extends BaseActivity {
 
@@ -15,6 +16,11 @@ public class InicioActivity extends BaseActivity {
         configurarTela(R.layout.activity_inicio);
 
         TextView btnVeiculos = findViewById(R.id.btnVeiculos);
+        TextView saudacao = findViewById(R.id.txtSaudacao);
+        TextView avatar = findViewById(R.id.txtAvatar);
+        String nome = SessionManager.name(this);
+        saudacao.setText("Olá, " + (nome.isEmpty() ? "motorista" : nome.split(" ")[0]) + "!");
+        avatar.setText(nome.isEmpty() ? "A" : nome.substring(0, 1).toUpperCase());
         TextView btnHistorico = findViewById(R.id.btnHistorico);
         TextView btnAgendar = findViewById(R.id.btnAgendar);
         TextView btnVerAgendamentos = findViewById(R.id.btnVerAgendamentos);
