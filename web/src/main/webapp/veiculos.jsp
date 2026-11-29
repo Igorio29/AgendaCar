@@ -1,0 +1,4 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<!doctype html><html lang="pt-BR"><head><title>Minha garagem | AgendaCar</title><%@ include file="/WEB-INF/jspf/head.jspf" %></head><body class="app-shell" data-page="veiculos"><%@ include file="/WEB-INF/jspf/sidebar.jspf" %><main class="main-content">
+  <header class="page-top"><div class="page-heading"><span class="eyebrow">MINHA GARAGEM</span><h1>Meus veículos</h1><p>Gerencie os veículos da sua garagem.</p></div><a class="button" href="adicionar-veiculo.jsp">+ &nbsp;Adicionar veículo</a></header>
+  <p class="section-label">Veículos cadastrados: <span id="vehicle-count">0</span></p><section id="vehicle-list" class="vehicle-list"><div class="empty loading">Carregando veículos...</div></section><%@ include file="/WEB-INF/jspf/footer.jspf" %></main></body></html>

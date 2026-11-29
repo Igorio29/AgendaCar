@@ -1,0 +1,5 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<footer class="footer">AGENDA CAR&nbsp; • &nbsp;© 2026</footer>
+<div class="toast" role="status" aria-live="polite"></div>
+<script>window.AGENDACAR_CONTEXT='${pageContext.request.contextPath}';</script>
+<script charset="UTF-8" src="${pageContext.request.contextPath}/assets/js/app.js"></script>
