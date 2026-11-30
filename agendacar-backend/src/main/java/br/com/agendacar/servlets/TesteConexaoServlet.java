@@ -11,6 +11,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 @WebServlet("/api/db-test")
+/** Endpoint de diagnóstico que testa se a API consegue acessar o MySQL. */
 public class TesteConexaoServlet extends HttpServlet {
 
     @Override

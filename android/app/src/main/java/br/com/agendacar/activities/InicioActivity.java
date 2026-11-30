@@ -8,6 +8,7 @@ import br.com.agendacar.BaseActivity;
 import br.com.agendacar.R;
 import br.com.agendacar.data.SessionManager;
 
+/** Tela inicial que apresenta atalhos para as funções principais. */
 public class InicioActivity extends BaseActivity {
 
     @Override

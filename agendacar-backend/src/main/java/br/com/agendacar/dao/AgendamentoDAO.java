@@ -8,10 +8,12 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/** Executa cadastro, consulta, edição e cancelamento de agendamentos. */
 public class AgendamentoDAO {
 
     // Converte a data recebida para o formato do MySQL
     private Timestamp converterData(String dataHora) {
+        // A interface envia texto; o JDBC precisa de Timestamp para gravar DATETIME.
         if (dataHora.length() == 16) {
             dataHora += ":00";
         }
@@ -126,6 +128,7 @@ public class AgendamentoDAO {
 
     // CANCELAR
     public boolean cancelar(int id, int usuarioId) {
+        // Preserva o histórico alterando o status em vez de apagar o registro.
         String sql = """
             UPDATE agendamentos
             SET status = 'Cancelado'

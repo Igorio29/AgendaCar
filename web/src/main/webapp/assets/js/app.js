@@ -4,14 +4,45 @@
   const proxy = `${ctx}/api-proxy`;
   const $ = (s, root = document) => root.querySelector(s);
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
-  const readUser = () => { try { return JSON.parse(sessionStorage.getItem('agendacar.user')); } catch { return null; } };
-  const toast = (message, error = false) => { const el = $('.toast'); if (!el) return; el.textContent = message; el.className = `toast show${error ? ' error' : ''}`; clearTimeout(el.timer); el.timer = setTimeout(() => el.className = 'toast', 3800); };
+  // Recupera apenas os dados de navegação salvos após o login.
+  const readUser = () => {
+    try {
+      return JSON.parse(sessionStorage.getItem('agendacar.user'));
+    } catch {
+      return null;
+    }
+  };
+
+  const toast = (message, error = false) => {
+    const element = $('.toast');
+    if (!element) return;
+
+    element.textContent = message;
+    element.className = `toast show${error ? ' error' : ''}`;
+    clearTimeout(element.timer);
+    element.timer = setTimeout(() => {
+      element.className = 'toast';
+    }, 3800);
+  };
   async function api(path, options = {}) {
     const response = await fetch(`${proxy}${path}`, { ...options, headers: { 'Content-Type': 'application/json', ...(options.headers || {}) } });
     const text = await response.text(); let data; try { data = text ? JSON.parse(text) : {}; } catch { data = { message: text || 'Resposta inválida da API.' }; }
     if (!response.ok) throw new Error(data.message || `Erro ${response.status}`); return data;
   }
-  const bindSubmit = (form, handler) => form?.addEventListener('submit', async event => { event.preventDefault(); const button = $('button[type="submit"]', form); button.disabled = true; try { await handler(new FormData(form)); } catch (error) { toast(error.message, true); } finally { button.disabled = false; } });
+  // Padroniza o envio de formulários e evita cliques repetidos.
+  const bindSubmit = (form, handler) => form?.addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = $('button[type="submit"]', form);
+    button.disabled = true;
+
+    try {
+      await handler(new FormData(form));
+    } catch (error) {
+      toast(error.message, true);
+    } finally {
+      button.disabled = false;
+    }
+  });
   function nav() {
     const page = document.body.dataset.page; $(`[data-page="${page}"]`)?.classList.add('active');
     const menu = $('.menu-button'), sidebar = $('.sidebar'), scrim = $('.scrim');
@@ -19,10 +50,58 @@
     menu?.addEventListener('click', () => { const open = !sidebar.classList.contains('open'); sidebar.classList.toggle('open', open); scrim.classList.toggle('show', open); menu.setAttribute('aria-expanded', String(open)); });
     scrim?.addEventListener('click', close); $$('[data-logout]').forEach(el => el.addEventListener('click', () => { sessionStorage.removeItem('agendacar.user'); location.href = `${ctx}/index.jsp`; }));
   }
-  function requireUser() { const user = readUser(); if (!user && document.body.classList.contains('app-shell')) { location.href = `${ctx}/index.jsp`; return null; } return user; }
-  async function login() { bindSubmit($('#login-form'), async data => { const result = await api('/api/usuarios/login', { method: 'POST', body: JSON.stringify({ email: data.get('email'), senha: data.get('senha') }) }); sessionStorage.setItem('agendacar.user', JSON.stringify(result)); location.href = `${ctx}/inicio.jsp`; }); }
-  async function cadastro() { bindSubmit($('#cadastro-form'), async data => { if (data.get('senha') !== data.get('confirmarSenha')) throw new Error('As senhas não coincidem.'); await api('/api/usuarios/cadastrar', { method: 'POST', body: JSON.stringify(Object.fromEntries([...data].filter(([key]) => key !== 'confirmarSenha'))) }); toast('Conta criada! Faça seu login.'); setTimeout(() => location.href = `${ctx}/index.jsp`, 900); }); }
-  function inicio(user) { if (!user) return; const first = (user.nome || 'Usuário').trim().split(/\s+/)[0]; $$('[data-user-first]').forEach(el => el.textContent = first); $$('[data-user-initial]').forEach(el => el.textContent = first.charAt(0).toUpperCase()); loadAppointments(user, true); }
+  function requireUser() {
+    const user = readUser();
+    if (!user && document.body.classList.contains('app-shell')) {
+      location.href = `${ctx}/index.jsp`;
+      return null;
+    }
+    return user;
+  }
+
+  async function login() {
+    bindSubmit($('#login-form'), async data => {
+      const result = await api('/api/usuarios/login', {
+        method: 'POST',
+        body: JSON.stringify({
+          email: data.get('email'),
+          senha: data.get('senha')
+        })
+      });
+      sessionStorage.setItem('agendacar.user', JSON.stringify(result));
+      location.href = `${ctx}/inicio.jsp`;
+    });
+  }
+
+  async function cadastro() {
+    bindSubmit($('#cadastro-form'), async data => {
+      if (data.get('senha') !== data.get('confirmarSenha')) {
+        throw new Error('As senhas não coincidem.');
+      }
+
+      const campos = [...data].filter(([key]) => key !== 'confirmarSenha');
+      await api('/api/usuarios/cadastrar', {
+        method: 'POST',
+        body: JSON.stringify(Object.fromEntries(campos))
+      });
+      toast('Conta criada! Faça seu login.');
+      setTimeout(() => {
+        location.href = `${ctx}/index.jsp`;
+      }, 900);
+    });
+  }
+
+  function inicio(user) {
+    if (!user) return;
+    const primeiroNome = (user.nome || 'Usuário').trim().split(/\s+/)[0];
+    $$('[data-user-first]').forEach(element => {
+      element.textContent = primeiroNome;
+    });
+    $$('[data-user-initial]').forEach(element => {
+      element.textContent = primeiroNome.charAt(0).toUpperCase();
+    });
+    loadAppointments(user, true);
+  }
   async function loadVehicles(user, selects = false) {
     if (!user) return [];
     try {

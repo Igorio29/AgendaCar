@@ -1,6 +1,7 @@
 
 package br.com.agendacar.models;
 
+/** Representa os dados de um usuário enviados pela API e salvos no banco. */
 public class Usuario {
 
     private int id;

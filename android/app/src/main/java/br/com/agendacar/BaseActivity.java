@@ -11,6 +11,7 @@ import androidx.core.view.WindowInsetsCompat;
 import br.com.agendacar.activities.CadastroActivity;
 import br.com.agendacar.data.SessionManager;
 
+/** Comportamentos compartilhados pelas telas, como sessão e barra de status. */
 public class BaseActivity extends AppCompatActivity {
 
     @Override

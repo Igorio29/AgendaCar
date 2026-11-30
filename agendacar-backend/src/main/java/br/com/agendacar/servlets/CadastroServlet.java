@@ -15,6 +15,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 @WebServlet("/api/usuarios/cadastrar")
+/** Valida o JSON de cadastro e encaminha a gravação ao UsuarioDAO. */
 public class CadastroServlet extends HttpServlet {
 
     private final UsuarioDAO usuarioDAO = new UsuarioDAO();

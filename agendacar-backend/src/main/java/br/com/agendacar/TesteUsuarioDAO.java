@@ -4,6 +4,7 @@ package br.com.agendacar;
 import br.com.agendacar.dao.UsuarioDAO;
 import br.com.agendacar.models.Usuario;
 
+/** Pequeno programa manual para testar o UsuarioDAO fora do Tomcat. */
 public class TesteUsuarioDAO {
 
     public static void main(String[] args) {

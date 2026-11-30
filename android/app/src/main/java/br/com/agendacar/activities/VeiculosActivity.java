@@ -12,11 +12,119 @@ import br.com.agendacar.R;
 import br.com.agendacar.data.ApiClient;
 import br.com.agendacar.data.SessionManager;
 
+/** Lista os veículos do usuário e permite abrir o cadastro ou excluir um item. */
 public class VeiculosActivity extends BaseActivity {
     private LinearLayout root;
-    @Override protected void onCreate(Bundle b){super.onCreate(b);configurarTela(R.layout.activity_veiculos);root=findViewById(R.id.main);findViewById(R.id.btnAdicionarVeiculo).setOnClickListener(v->startActivity(new Intent(this,AdicionarVeiculoActivity.class))); View card=(View)findViewById(R.id.btnExcluirVeiculo).getParent().getParent();root.removeView(card);}
-    @Override protected void onResume(){super.onResume();carregar();}
-    private void carregar(){ while(root.getChildCount()>4) root.removeViewAt(4); ApiClient.get("veiculos?usuarioId="+SessionManager.userId(this),new ApiClient.Callback(){public void onSuccess(String body){try{JSONArray a=new JSONArray(body);if(a.length()==0){TextView empty=text("Nenhum veículo cadastrado.",14);root.addView(empty);}for(int i=0;i<a.length();i++)adicionarCard(a.getJSONObject(i));}catch(Exception e){onError("Não foi possível ler os veículos.");}}public void onError(String m){Toast.makeText(VeiculosActivity.this,m,Toast.LENGTH_LONG).show();}});}
-    private void adicionarCard(JSONObject v)throws Exception{LinearLayout card=new LinearLayout(this);card.setOrientation(LinearLayout.VERTICAL);card.setPadding(36,30,36,30);card.setBackgroundResource(R.drawable.bg_login_card);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.topMargin=20;card.setLayoutParams(lp);TextView title=text(v.getString("marca")+" "+v.getString("modelo"),19);title.setTextColor(Color.WHITE);title.setTypeface(null,1);card.addView(title);card.addView(text("Placa: "+v.getString("placa")+"  •  Ano: "+v.getInt("ano")+(v.optString("cor").isEmpty()?"":"  •  "+v.optString("cor")),13));TextView excluir=text("EXCLUIR",13);excluir.setTextColor(getColor(R.color.primary));excluir.setPadding(0,24,0,4);excluir.setOnClickListener(x->ApiClient.delete("veiculos?id="+v.optInt("id")+"&usuarioId="+SessionManager.userId(this),new ApiClient.Callback(){public void onSuccess(String r){carregar();}public void onError(String m){Toast.makeText(VeiculosActivity.this,m,Toast.LENGTH_LONG).show();}}));card.addView(excluir);root.addView(card);}
-    private TextView text(String value,int size){TextView t=new TextView(this);t.setText(value);t.setTextSize(size);t.setTextColor(getColor(R.color.text_secondary));t.setPadding(0,8,0,8);return t;}
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        configurarTela(R.layout.activity_veiculos);
+        root = findViewById(R.id.main);
+
+        findViewById(R.id.btnAdicionarVeiculo).setOnClickListener(view ->
+                startActivity(new Intent(this, AdicionarVeiculoActivity.class))
+        );
+
+        // O XML contém um cartão de exemplo, removido antes de mostrar dados reais.
+        View cardExemplo = (View) findViewById(R.id.btnExcluirVeiculo)
+                .getParent()
+                .getParent();
+        root.removeView(cardExemplo);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        carregar();
+    }
+
+    private void carregar() {
+        while (root.getChildCount() > 4) {
+            root.removeViewAt(4);
+        }
+
+        String caminho = "veiculos?usuarioId=" + SessionManager.userId(this);
+        ApiClient.get(caminho, new ApiClient.Callback() {
+            @Override
+            public void onSuccess(String response) {
+                try {
+                    JSONArray veiculos = new JSONArray(response);
+                    if (veiculos.length() == 0) {
+                        root.addView(criarTexto("Nenhum veículo cadastrado.", 14));
+                    }
+
+                    for (int indice = 0; indice < veiculos.length(); indice++) {
+                        adicionarCard(veiculos.getJSONObject(indice));
+                    }
+                } catch (Exception exception) {
+                    onError("Não foi possível ler os veículos.");
+                }
+            }
+
+            @Override
+            public void onError(String message) {
+                Toast.makeText(VeiculosActivity.this, message, Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    /** Cria um cartão na tela usando os dados de um veículo retornado pela API. */
+    private void adicionarCard(JSONObject veiculo) throws Exception {
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(36, 30, 36, 30);
+        card.setBackgroundResource(R.drawable.bg_login_card);
+
+        LinearLayout.LayoutParams parametros =
+                new LinearLayout.LayoutParams(-1, -2);
+        parametros.topMargin = 20;
+        card.setLayoutParams(parametros);
+
+        String nome = veiculo.getString("marca") + " " + veiculo.getString("modelo");
+        TextView titulo = criarTexto(nome, 19);
+        titulo.setTextColor(Color.WHITE);
+        titulo.setTypeface(null, 1);
+        card.addView(titulo);
+
+        String cor = veiculo.optString("cor");
+        String detalhes = "Placa: " + veiculo.getString("placa")
+                + "  •  Ano: " + veiculo.getInt("ano")
+                + (cor.isEmpty() ? "" : "  •  " + cor);
+        card.addView(criarTexto(detalhes, 13));
+
+        TextView excluir = criarTexto("EXCLUIR", 13);
+        excluir.setTextColor(getColor(R.color.primary));
+        excluir.setPadding(0, 24, 0, 4);
+        excluir.setOnClickListener(view -> excluirVeiculo(veiculo.optInt("id")));
+
+        card.addView(excluir);
+        root.addView(card);
+    }
+
+    private void excluirVeiculo(int veiculoId) {
+        String caminho = "veiculos?id=" + veiculoId
+                + "&usuarioId=" + SessionManager.userId(this);
+
+        ApiClient.delete(caminho, new ApiClient.Callback() {
+            @Override
+            public void onSuccess(String response) {
+                carregar();
+            }
+
+            @Override
+            public void onError(String message) {
+                Toast.makeText(VeiculosActivity.this, message, Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    private TextView criarTexto(String texto, int tamanho) {
+        TextView textView = new TextView(this);
+        textView.setText(texto);
+        textView.setTextSize(tamanho);
+        textView.setTextColor(getColor(R.color.text_secondary));
+        textView.setPadding(0, 8, 0, 8);
+        return textView;
+    }
 }

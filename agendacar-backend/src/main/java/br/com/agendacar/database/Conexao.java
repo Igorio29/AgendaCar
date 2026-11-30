@@ -7,11 +7,13 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
 
+/** Carrega a configuração local e abre conexões JDBC com o MySQL. */
 public class Conexao {
 
     private static final Properties CONFIG = new Properties();
 
     static {
+        // Este bloco roda uma única vez, quando a classe é carregada.
         try (InputStream arquivo = Conexao.class
                 .getClassLoader()
                 .getResourceAsStream("local.properties")) {

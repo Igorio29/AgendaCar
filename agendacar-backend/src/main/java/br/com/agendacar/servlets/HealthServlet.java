@@ -9,6 +9,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 @WebServlet("/api/health")
+/** Endpoint leve usado para confirmar que a API está em execução. */
 public class HealthServlet extends HttpServlet {
 
     @Override

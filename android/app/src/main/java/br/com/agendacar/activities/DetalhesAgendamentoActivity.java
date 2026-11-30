@@ -16,6 +16,7 @@ import br.com.agendacar.R;
 import br.com.agendacar.data.ApiClient;
 import br.com.agendacar.data.SessionManager;
 
+/** Exibe um agendamento, completa os dados do veículo e permite cancelá-lo. */
 public class DetalhesAgendamentoActivity extends BaseActivity {
     private int id;
     private int veiculoId;

@@ -13,6 +13,7 @@ import br.com.agendacar.activities.InicioActivity;
 import br.com.agendacar.data.ApiClient;
 import br.com.agendacar.data.SessionManager;
 
+/** Tela de entrada: valida os campos, chama a API e inicia a sessão local. */
 public class MainActivity extends BaseActivity {
 
     @Override
@@ -28,20 +29,56 @@ public class MainActivity extends BaseActivity {
         btnEntrar.setOnClickListener(v -> {
             String email = edtEmail.getText().toString().trim();
             String senha = edtSenha.getText().toString();
-            if (email.isEmpty() || senha.isEmpty()) { Toast.makeText(this, "Informe e-mail e senha.", Toast.LENGTH_SHORT).show(); return; }
+            if (email.isEmpty() || senha.isEmpty()) {
+                Toast.makeText(
+                        this,
+                        "Informe e-mail e senha.",
+                        Toast.LENGTH_SHORT
+                ).show();
+                return;
+            }
             btnEntrar.setEnabled(false);
             JSONObject body = new JSONObject();
-            try { body.put("email", email); body.put("senha", senha); } catch (Exception ignored) {}
+            try {
+                body.put("email", email);
+                body.put("senha", senha);
+            } catch (Exception exception) {
+                Toast.makeText(this, "Dados inválidos.", Toast.LENGTH_SHORT).show();
+                btnEntrar.setEnabled(true);
+                return;
+            }
+            // O callback será executado quando a requisição terminar.
             ApiClient.post("usuarios/login", body, new ApiClient.Callback() {
+                @Override
                 public void onSuccess(String response) {
                     btnEntrar.setEnabled(true);
                     try {
                         JSONObject json = new JSONObject(response);
-                        SessionManager.save(MainActivity.this, json.getInt("id"), json.getString("nome"), json.getString("email"));
-                        startActivity(new Intent(MainActivity.this, InicioActivity.class)); finish();
-                    } catch (Exception e) { onError("Resposta inválida da API."); }
+                        SessionManager.save(
+                                MainActivity.this,
+                                json.getInt("id"),
+                                json.getString("nome"),
+                                json.getString("email")
+                        );
+                        startActivity(new Intent(
+                                MainActivity.this,
+                                InicioActivity.class
+                        ));
+                        finish();
+                    } catch (Exception exception) {
+                        onError("Resposta inválida da API.");
+                    }
                 }
-                public void onError(String message) { btnEntrar.setEnabled(true); Toast.makeText(MainActivity.this, message, Toast.LENGTH_LONG).show(); }
+
+                @Override
+                public void onError(String message) {
+                    btnEntrar.setEnabled(true);
+                    Toast.makeText(
+                            MainActivity.this,
+                            message,
+                            Toast.LENGTH_LONG
+                    ).show();
+                }
             });
         });
 

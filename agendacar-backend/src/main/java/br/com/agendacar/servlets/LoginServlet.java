@@ -17,6 +17,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 @WebServlet("/api/usuarios/login")
+/** Recebe as credenciais em JSON e devolve os dados básicos do usuário. */
 public class LoginServlet extends HttpServlet {
 
     private final UsuarioDAO usuarioDAO = new UsuarioDAO();
@@ -41,6 +42,7 @@ public class LoginServlet extends HttpServlet {
                 }
             }
 
+            // O Gson transforma o JSON recebido em um objeto Usuario.
             Usuario dados = gson.fromJson(json.toString(), Usuario.class);
 
             if (dados == null || dados.getEmail() == null ||

@@ -8,6 +8,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
+/** Executa no banco as operações relacionadas a usuários. */
 public class UsuarioDAO {
 
     public boolean cadastrar(Usuario usuario) {

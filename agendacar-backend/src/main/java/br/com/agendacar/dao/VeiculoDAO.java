@@ -8,6 +8,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/** Concentra o CRUD de veículos e limita os dados ao proprietário. */
 public class VeiculoDAO {
 
     // CADASTRAR

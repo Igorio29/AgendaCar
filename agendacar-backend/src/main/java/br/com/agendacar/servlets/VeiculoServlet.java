@@ -15,6 +15,7 @@ import java.io.IOException;
 import java.util.Map;
 
 @WebServlet("/api/veiculos/*")
+/** Expõe o CRUD de veículos no endpoint /api/veiculos. */
 public class VeiculoServlet extends HttpServlet {
 
     private final VeiculoDAO veiculoDAO = new VeiculoDAO();

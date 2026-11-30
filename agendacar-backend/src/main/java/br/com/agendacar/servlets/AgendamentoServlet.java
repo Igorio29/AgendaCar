@@ -15,6 +15,7 @@ import java.io.IOException;
 import java.util.Map;
 
 @WebServlet("/api/agendamentos")
+/** Expõe as operações HTTP usadas para administrar agendamentos. */
 public class AgendamentoServlet extends HttpServlet {
 
     private final AgendamentoDAO agendamentoDAO = new AgendamentoDAO();
@@ -27,6 +28,7 @@ public class AgendamentoServlet extends HttpServlet {
 
     private void responder(HttpServletResponse response, int status,
                            String mensagem) throws IOException {
+        // Padroniza as respostas simples de sucesso e erro.
         response.setStatus(status);
         response.getWriter().write(
             gson.toJson(Map.of(

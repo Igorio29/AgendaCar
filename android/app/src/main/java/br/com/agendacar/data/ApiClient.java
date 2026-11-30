@@ -15,18 +15,43 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import br.com.agendacar.BuildConfig;
 
+/**
+ * Centraliza as requisições HTTP do aplicativo.
+ *
+ * <p>A chamada de rede roda em uma thread secundária e o resultado volta para
+ * a thread principal antes de atualizar a interface.</p>
+ */
 public final class ApiClient {
     private static final String TAG = "AgendaCarApi";
-    public interface Callback { void onSuccess(String body); void onError(String message); }
+    public interface Callback {
+        void onSuccess(String body);
+
+        void onError(String message);
+    }
     private static final ExecutorService EXECUTOR = Executors.newFixedThreadPool(3);
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
-    private ApiClient() {}
-    public static void get(String path, Callback cb) { request("GET", path, null, cb); }
-    public static void post(String path, JSONObject body, Callback cb) { request("POST", path, body, cb); }
-    public static void put(String path, JSONObject body, Callback cb) { request("PUT", path, body, cb); }
-    public static void delete(String path, Callback cb) { request("DELETE", path, null, cb); }
+    private ApiClient() {
+        // Classe utilitária: não precisa ser instanciada.
+    }
 
-    private static void request(String method, String path, JSONObject json, Callback cb) {
+    public static void get(String path, Callback callback) {
+        request("GET", path, null, callback);
+    }
+
+    public static void post(String path, JSONObject body, Callback callback) {
+        request("POST", path, body, callback);
+    }
+
+    public static void put(String path, JSONObject body, Callback callback) {
+        request("PUT", path, body, callback);
+    }
+
+    public static void delete(String path, Callback callback) {
+        request("DELETE", path, null, callback);
+    }
+
+    private static void request(String method, String path, JSONObject json, Callback callback) {
+        // O Android proíbe rede na thread principal, pois ela controla a tela.
         EXECUTOR.execute(() -> {
             HttpURLConnection connection = null;
             try {
@@ -42,29 +67,44 @@ public final class ApiClient {
                 }
                 int status = connection.getResponseCode();
                 String response = read(status >= 400 ? connection.getErrorStream() : connection.getInputStream());
-                if (status >= 200 && status < 300) MAIN.post(() -> cb.onSuccess(response));
-                else {
+                if (status >= 200 && status < 300) {
+                    MAIN.post(() -> callback.onSuccess(response));
+                } else {
                     String message = message(response, "Erro " + status + " ao acessar a API.");
-                    MAIN.post(() -> cb.onError(message));
+                    MAIN.post(() -> callback.onError(message));
                 }
             } catch (Exception e) {
                 Log.e(TAG, method + " " + BuildConfig.API_BASE_URL + path + " falhou", e);
                 String detail = e.getMessage();
                 String message = "Não foi possível conectar à API (" + e.getClass().getSimpleName()
                         + (detail == null || detail.isBlank() ? "" : ": " + detail) + ").";
-                MAIN.post(() -> cb.onError(message));
-            } finally { if (connection != null) connection.disconnect(); }
+                MAIN.post(() -> callback.onError(message));
+            } finally {
+                // A conexão é liberada tanto em caso de sucesso quanto de erro.
+                if (connection != null) {
+                    connection.disconnect();
+                }
+            }
         });
     }
     private static String read(InputStream stream) throws Exception {
-        if (stream == null) return "";
+        if (stream == null) {
+            return "";
+        }
         StringBuilder result = new StringBuilder();
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8))) {
-            String line; while ((line = reader.readLine()) != null) result.append(line);
+            String line;
+            while ((line = reader.readLine()) != null) {
+                result.append(line);
+            }
         }
         return result.toString();
     }
     private static String message(String body, String fallback) {
-        try { return new JSONObject(body).optString("message", fallback); } catch (Exception ignored) { return fallback; }
+        try {
+            return new JSONObject(body).optString("message", fallback);
+        } catch (Exception ignored) {
+            return fallback;
+        }
     }
 }

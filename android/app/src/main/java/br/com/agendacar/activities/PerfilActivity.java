@@ -12,6 +12,7 @@ import br.com.agendacar.MainActivity;
 import br.com.agendacar.R;
 import br.com.agendacar.data.SessionManager;
 
+/** Exibe os dados locais do usuário e permite encerrar a sessão. */
 public class PerfilActivity extends BaseActivity {
 
     private boolean editando = false;
