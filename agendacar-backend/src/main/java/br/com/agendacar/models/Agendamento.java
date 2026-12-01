@@ -2,7 +2,6 @@
 package br.com.agendacar.models;
 
 /** Reúne os dados de um serviço agendado para determinado veículo. */
-/** Reúne os dados de um serviço agendado para determinado veículo. */
 public class Agendamento {
     private int id;
     private int usuarioId;
